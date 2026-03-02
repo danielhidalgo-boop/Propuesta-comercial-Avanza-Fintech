@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Business Case: Avanza - Atom Chat</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;600;700&family=Raleway:wght@700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+    <style>
+        :root {
+            --atom-orange: #E48C4A;
+            --atom-black: #111213;
+            --atom-dark-gray: #2f3237;
+            --atom-green: #00a627;
+            --atom-light-gray: #F5F8FA;
+            --atom-text-gray: #7C98B6;
+        }
+
+        body {
+            font-family: 'Figtree', sans-serif;
+            background-color: var(--atom-light-gray);
+            color: var(--atom-dark-gray);
+            scroll-behavior: smooth;
+        }
+
+        .font-serif {
+            font-family: 'Raleway', sans-serif;
+        }
+
+        .nav-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(145deg, #FFF7F5 0%, #FFF0EC 100%);
+        }
+
+        .timeline-line::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background-color: #E5E7EB;
+            z-index: 0;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+        }
+
+        .btn-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Responsive timeline adjust */
+        @media (max-width: 768px) {
+            .timeline-line::before {
+                left: 20px;
+            }
+        }
+    </style>
+    
+    {{ standard_header_includes }}
+</head>
+<body class="antialiased">
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed top-0 w-full z-50 transition-all duration-300 bg-white/80 backdrop-blur-md border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-4">
+                    <img src="https://hubspot-integrators-prod.s3.amazonaws.com/listing/1053281.png" alt="Atom Logo" class="h-10 w-auto">
+                    <div class="w-px h-8 bg-gray-200"></div>
+                    <div class="flex items-center">
+                        <img src="https://logo.clearbit.com/https://avanzafintech.com/pagos/realizar" 
+                             alt="Avanza Logo" 
+                             class="h-10 w-auto object-contain"
+                             onerror="this.style.display='none'; document.getElementById('logo-placeholder').style.display='flex'">
+                        <div id="logo-placeholder" style="display:none;" class="items-center">
+                            <img src="https://placehold.co/150x40/f5f8fa/33475B?text=Avanza" alt="Avanza Placeholder" class="h-10 w-auto">
+                        </div>
+                    </div>
+                </div>
+                <div class="hidden md:flex space-x-8 text-sm font-semibold uppercase tracking-wider">
+                    <a href="#diagnostico" class="hover:text-[#E48C4A] transition-colors">Diagnóstico</a>
+                    <a href="#solucion" class="hover:text-[#E48C4A] transition-colors">Solución</a>
+                    <a href="#implementacion" class="hover:text-[#E48C4A] transition-colors">Implementación</a>
+                    <a href="#inversion" class="hover:text-[#E48C4A] transition-colors">Inversión</a>
+                </div>
+                <div>
+                    <a href="https://meetup.atomchat.io/meetings/daniel-hidalgo3" target="_blank" class="bg-[#111213] text-white px-6 py-2 rounded-full text-sm font-bold btn-hover transition-all">Agendar Demo</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-20 bg-[#E48C4A] text-[#111213]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl" data-aos="fade-up">
+                <p class="text-xs font-bold uppercase tracking-widest mb-4">Business Case para Avanza - Grupo Carrera</p>
+                <h1 class="text-5xl md:text-7xl font-serif font-extrabold leading-tight mb-6">
+                    Maximizando la Conversión y Recuperación de Cartera
+                </h1>
+                <p class="text-xl opacity-90 leading-relaxed mb-8">
+                    Propuesta integral para unificar la comunicación de Avanza, eliminando la brecha del 14% en créditos aprobados no desembolsados y automatizando la cobranza mediante Agentes de IA Multimodales en WhatsApp.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#solucion" class="bg-[#111213] text-white px-8 py-4 rounded-lg font-bold hover:bg-black transition-all shadow-xl">Ver Solución Propuesta</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Voices Section -->
+    <section class="py-20 gradient-bg overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold">Lo que escuchamos del equipo de Avanza</h2>
+                <div class="w-20 h-1 bg-[#E48C4A] mx-auto mt-4"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Quote 1 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-[#00a627]" data-aos="fade-up" data-aos-delay="100">
+                    <svg class="w-10 h-10 text-[#00a627] mb-6" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H14.017C13.4647 8 13.017 8.44772 13.017 9V15C13.017 15.5523 12.5693 16 12.017 16H10.017C8.91243 16 8.01704 16.8954 8.01704 18V21H14.017ZM14.017 21H8.01704V18H14.017V21ZM5.01704 21L5.01704 18C5.01704 16.8954 5.91243 16 7.01704 16H10.017C10.5693 16 11.017 15.5523 11.017 15V9C11.017 8.44772 10.5693 8 10.017 8H5.01704C4.46476 8 4.01704 8.44772 4.01704 9V15C4.01704 15.5523 3.56931 16 3.01704 16H1.01704C-0.0875323 16 -1.02292e-06 16.8954 -1.02292e-06 18V21H5.01704Z" /></svg>
+                    <p class="text-gray-700 italic mb-4">"Nuestra tasa de aprobación está en el 20%... tenemos una diferencia de un 14% de clientes que se les aprueba el crédito, pero no lo toman con nosotros."</p>
+                    <p class="font-bold text-sm">— Cesar Medina, Representante Legal</p>
+                </div>
+                <!-- Quote 2 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-[#00a627]" data-aos="fade-up" data-aos-delay="200">
+                    <svg class="w-10 h-10 text-[#00a627] mb-6" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H14.017C13.4647 8 13.017 8.44772 13.017 9V15C13.017 15.5523 12.5693 16 12.017 16H10.017C8.91243 16 8.01704 16.8954 8.01704 18V21H14.017ZM14.017 21H8.01704V18H14.017V21ZM5.01704 21L5.01704 18C5.01704 16.8954 5.91243 16 7.01704 16H10.017C10.5693 16 11.017 15.5523 11.017 15V9C11.017 8.44772 10.5693 8 10.017 8H5.01704C4.46476 8 4.01704 8.44772 4.01704 9V15C4.01704 15.5523 3.56931 16 3.01704 16H1.01704C-0.0875323 16 -1.02292e-06 16.8954 -1.02292e-06 18V21H5.01704Z" /></svg>
+                    <p class="text-gray-700 italic mb-4">"Estamos procesando más de 4,200 solicitudes al mes... pasamos de tener 2,200 clientes a 5,500 en tres años. Crecimiento del 100%."</p>
+                    <p class="font-bold text-sm">— Cesar Medina, Representante Legal</p>
+                </div>
+                <!-- Quote 3 -->
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-[#00a627]" data-aos="fade-up" data-aos-delay="300">
+                    <svg class="w-10 h-10 text-[#00a627] mb-6" fill="currentColor" viewBox="0 0 24 24"><path d="M14.017 21L14.017 18C14.017 16.8954 14.9124 16 16.017 16H19.017C19.5693 16 20.017 15.5523 20.017 15V9C20.017 8.44772 19.5693 8 19.017 8H14.017C13.4647 8 13.017 8.44772 13.017 9V15C13.017 15.5523 12.5693 16 12.017 16H10.017C8.91243 16 8.01704 16.8954 8.01704 18V21H14.017ZM14.017 21H8.01704V18H14.017V21ZM5.01704 21L5.01704 18C5.01704 16.8954 5.91243 16 7.01704 16H10.017C10.5693 16 11.017 15.5523 11.017 15V9C11.017 8.44772 10.5693 8 10.017 8H5.01704C4.46476 8 4.01704 8.44772 4.01704 9V15C4.01704 15.5523 3.56931 16 3.01704 16H1.01704C-0.0875323 16 -1.02292e-06 16.8954 -1.02292e-06 18V21H5.01704Z" /></svg>
+                    <p class="text-gray-700 italic mb-4">"Identificamos que WhatsApp es el canal donde la contactabilidad es de un 60-70%. Buscamos automatizar para mejorar el margen y efectividad."</p>
+                    <p class="font-bold text-sm">— Cesar Medina, Representante Legal</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diagnosis vs Solution -->
+    <section id="diagnostico" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Current State -->
+                <div data-aos="fade-right">
+                    <h3 class="text-2xl font-bold text-red-600 mb-6 flex items-center">
+                        <span class="mr-2">⚠️</span> Estado Actual
+                    </h3>
+                    <ul class="space-y-6">
+                        <li class="flex items-start">
+                            <div class="bg-red-50 p-2 rounded-lg mr-4">
+                                <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Brecha de Desembolso</h4>
+                                <p class="text-sm text-gray-600">14% de créditos aprobados se pierden por falta de seguimiento inmediato y personalizado.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-red-50 p-2 rounded-lg mr-4">
+                                <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Gestión de Cartera Manual</h4>
+                                <p class="text-sm text-gray-600">Dependencia de un call center de 6 personas para gestionar más de 5,500 clientes, causando saturación en picos de mora.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-red-50 p-2 rounded-lg mr-4">
+                                <svg class="w-6 h-6 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Pérdida de Trazabilidad</h4>
+                                <p class="text-sm text-gray-600">Asesores de vitrina utilizan sus propios WhatsApps, impidiendo que Avanza tenga control sobre la calidad de la venta.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Future State -->
+                <div id="solucion" data-aos="fade-left">
+                    <h3 class="text-2xl font-bold text-[#00a627] mb-6 flex items-center">
+                        <span class="mr-2">🚀</span> Solución con Atom Chat
+                    </h3>
+                    <ul class="space-y-6">
+                        <li class="flex items-start">
+                            <div class="bg-green-50 p-2 rounded-lg mr-4">
+                                <svg class="w-6 h-6 text-[#00a627]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Remarketing Outbound con IA</h4>
+                                <p class="text-sm text-gray-600">Bots de IA con acento local (Cali/Bogotá) contactan proactivamente a los créditos aprobados para cerrar el desembolso.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-green-50 p-2 rounded-lg mr-4">
+                                <svg class="w-6 h-6 text-[#00a627]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Cobranza Multimodal 24/7</h4>
+                                <p class="text-sm text-gray-600">Lectura de comprobantes de pago, envío de links y negociación de promesas de pago automatizadas vía WhatsApp.</p>
+                            </div>
+                        </li>
+                        <li class="flex items-start">
+                            <div class="bg-green-50 p-2 rounded-lg mr-4">
+                                <svg class="w-6 h-6 text-[#00a627]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Integración API con Core Financiero</h4>
+                                <p class="text-sm text-gray-600">Sincronización automática de estados de cartera para disparar campañas preventivas y reactivas sin intervención humana.</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Tiers Comparison -->
+    <section class="py-20 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold font-serif uppercase tracking-wider">Escenarios de Crecimiento</h2>
+                <p class="text-gray-600 mt-2 italic">Proyección de escalabilidad según volumen de conversaciones</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Plan Professional 5.5k -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 pricing-card" data-aos="zoom-in" data-aos-delay="100">
+                    <h3 class="text-xl font-bold mb-4">Professional I</h3>
+                    <div class="text-4xl font-extrabold mb-4">$1,100<span class="text-sm text-gray-500 font-normal">/mes</span></div>
+                    <ul class="space-y-3 text-sm mb-8">
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> 5,500 Conversaciones</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> 3 Números WhatsApp</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Instagram & Messenger</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Usuarios Ilimitados</li>
+                        <li class="text-xs text-gray-400">Excedente: $0.30 USD</li>
+                    </ul>
+                    <div class="bg-[#FFF0EC] p-3 rounded-lg text-xs font-bold text-center">
+                        Semestral: $5,940 (5% off)
+                    </div>
+                </div>
+
+                <!-- Plan Professional 10.5k -->
+                <div class="bg-white p-8 rounded-2xl shadow-xl border-2 border-[#E48C4A] pricing-card relative" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="absolute -top-4 left-1/2 transform -translateX-1/2 bg-[#E48C4A] text-white px-4 py-1 rounded-full text-xs font-bold">RECOMENDADO</div>
+                    <h3 class="text-xl font-bold mb-4">Professional II</h3>
+                    <div class="text-4xl font-extrabold mb-4">$2,100<span class="text-sm text-gray-500 font-normal">/mes</span></div>
+                    <ul class="space-y-3 text-sm mb-8">
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> 10,500 Conversaciones</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> 3 Números WhatsApp</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Instagram & Messenger</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Usuarios Ilimitados</li>
+                        <li class="text-xs text-gray-400">Excedente: $0.30 USD</li>
+                    </ul>
+                    <div class="bg-[#FFF0EC] p-3 rounded-lg text-xs font-bold text-center">
+                        Anual: $25,200 (10% off)
+                    </div>
+                </div>
+
+                <!-- Plan Enterprise -->
+                <div class="bg-white p-8 rounded-2xl shadow-lg border border-gray-100 pricing-card" data-aos="zoom-in" data-aos-delay="300">
+                    <h3 class="text-xl font-bold mb-4">Enterprise</h3>
+                    <div class="text-4xl font-extrabold mb-4">$3,180<span class="text-sm text-gray-500 font-normal">/mes</span></div>
+                    <ul class="space-y-3 text-sm mb-8">
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> 20,000 Conversaciones</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> 5 Números WhatsApp</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> + Telegram & API Abierta</li>
+                        <li class="flex items-center"><span class="text-green-500 mr-2">✓</span> Soporte Prioritario</li>
+                        <li class="text-xs text-gray-400">Excedente: $0.226 USD</li>
+                    </ul>
+                    <div class="bg-[#FFF0EC] p-3 rounded-lg text-xs font-bold text-center">
+                        Anual: $32,160 (10% off)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Implementation Plan -->
+    <section id="implementacion" class="py-20 bg-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-3xl font-bold">Plan de Implementación</h2>
+                <p class="text-gray-600 mt-2 italic">Timeline estimado: 4 a 6 semanas</p>
+            </div>
+
+            <div class="relative timeline-line">
+                <!-- Step 1 -->
+                <div class="mb-12 flex flex-col md:flex-row items-center md:items-start relative z-10" data-aos="fade-up">
+                    <div class="bg-[#E48C4A] text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mb-4 md:mb-0 md:mr-6">1</div>
+                    <div class="bg-gray-50 p-6 rounded-xl flex-1 shadow-sm">
+                        <h4 class="font-bold text-lg mb-2">Kickoff & Alineación</h4>
+                        <p class="text-sm text-gray-600">Presentación del CSM, validación de alcance y definición del roadmap formal.</p>
+                    </div>
+                </div>
+                <!-- Step 2 -->
+                <div class="mb-12 flex flex-col md:flex-row items-center md:items-start relative z-10" data-aos="fade-up">
+                    <div class="bg-[#E48C4A] text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mb-4 md:mb-0 md:mr-6">2</div>
+                    <div class="bg-gray-50 p-6 rounded-xl flex-1 shadow-sm">
+                        <h4 class="font-bold text-lg mb-2">CUX & Levantamiento</h4>
+                        <p class="text-sm text-gray-600">Diseño de flujos conversacionales enfocados en cierre de créditos y tonos de voz (acento paisa/neutral).</p>
+                    </div>
+                </div>
+                <!-- Step 3 -->
+                <div class="mb-12 flex flex-col md:flex-row items-center md:items-start relative z-10" data-aos="fade-up">
+                    <div class="bg-[#E48C4A] text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mb-4 md:mb-0 md:mr-6">3</div>
+                    <div class="bg-gray-50 p-6 rounded-xl flex-1 shadow-sm">
+                        <h4 class="font-bold text-lg mb-2">Desarrollo e Integración API</h4>
+                        <p class="text-sm text-gray-600">Construcción del bot en plataforma y conexión con el core financiero de Avanza.</p>
+                    </div>
+                </div>
+                <!-- Step 4 -->
+                <div class="mb-12 flex flex-col md:flex-row items-center md:items-start relative z-10" data-aos="fade-up">
+                    <div class="bg-[#E48C4A] text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mb-4 md:mb-0 md:mr-6">4</div>
+                    <div class="bg-gray-50 p-6 rounded-xl flex-1 shadow-sm">
+                        <h4 class="font-bold text-lg mb-2">Entrenamiento & Producción</h4>
+                        <p class="text-sm text-gray-600">Capacitación a las 6 personas del call center y salida en vivo de canales productivos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Investment -->
+    <section id="inversion" class="py-20 bg-gray-50">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-2xl overflow-hidden" data-aos="fade-up">
+                <div class="p-10 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
+                    <div>
+                        <h2 class="text-2xl font-bold font-serif">Inversión Recomendada</h2>
+                        <p class="text-sm text-gray-500">Avanza - Grupo Carrera | Marzo 2024</p>
+                    </div>
+                    <div class="bg-green-100 text-green-700 px-4 py-2 rounded-full text-xs font-bold">OFERTA EXCLUSIVA</div>
+                </div>
+                
+                <table class="w-full text-left">
+                    <thead>
+                        <tr class="text-xs font-bold text-gray-500 uppercase tracking-widest border-b">
+                            <th class="px-10 py-6">Producto / Servicio</th>
+                            <th class="px-6 py-6 text-center">Detalle</th>
+                            <th class="px-10 py-6 text-right">Monto (USD)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <tr class="border-b">
+                            <td class="px-10 py-6">
+                                <span class="font-bold text-gray-900 block">Plan Professional Mensual</span>
+                                <span class="text-xs text-gray-500 italic">Incluye 5,500 conversaciones y 3 líneas de WhatsApp</span>
+                            </td>
+                            <td class="px-6 py-6 text-center">Mensual</td>
+                            <td class="px-10 py-6 text-right font-semibold">$1,100.00</td>
+                        </tr>
+                        <tr class="border-b">
+                            <td class="px-10 py-6">
+                                <span class="font-bold text-gray-900 block">Setup de Implementación</span>
+                                <span class="text-xs text-gray-500 italic">Configuración API, CUX y Capacitación</span>
+                            </td>
+                            <td class="px-6 py-6 text-center">Pago único</td>
+                            <td class="px-10 py-6 text-right font-semibold">$1,000.00</td>
+                        </tr>
+                        <tr class="bg-green-50">
+                            <td class="px-10 py-6">
+                                <span class="font-bold text-green-700 block italic">Promoción Cierre Temprano</span>
+                                <span class="text-xs text-green-600">Exoneración 100% Setup si se firma antes del 15 de Marzo</span>
+                            </td>
+                            <td class="px-6 py-6 text-center text-green-700 font-bold">DESCUENTO</td>
+                            <td class="px-10 py-6 text-right font-bold text-green-700">-$1,000.00</td>
+                        </tr>
+                    </tbody>
+                    <tfoot class="bg-[#111213] text-white">
+                        <tr>
+                            <td colspan="2" class="px-10 py-6 text-lg font-bold">Nueva Inversión Mensual</td>
+                            <td class="px-10 py-6 text-right text-2xl font-extrabold text-[#E48C4A]">$1,100.00</td>
+                        </tr>
+                    </tfoot>
+                </table>
+
+                <div class="p-8 bg-white">
+                    <h5 class="text-xs font-bold text-gray-400 uppercase mb-4">Escenarios de Ahorro Adicional</h5>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="border border-gray-100 p-4 rounded-xl">
+                            <p class="text-xs font-bold">Pago con TC</p>
+                            <p class="text-lg font-bold text-[#00a627]">5% OFF</p>
+                        </div>
+                        <div class="border border-gray-100 p-4 rounded-xl">
+                            <p class="text-xs font-bold">Semestral + TC</p>
+                            <p class="text-lg font-bold text-[#00a627]">10% OFF</p>
+                        </div>
+                        <div class="border border-gray-100 p-4 rounded-xl">
+                            <p class="text-xs font-bold">Anual Anticipado</p>
+                            <p class="text-lg font-bold text-[#00a627]">15% OFF</p>
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-gray-400 mt-6">* Letra pequeña: Conversaciones adicionales a $0.20 USD. Los precios no incluyen impuestos locales si aplican.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legal & Resources -->
+    <section class="py-12 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="https://info.atomchat.io/terminos-y-condiciones-de-suscripcion-de-atom" target="_blank" class="flex items-center text-xs font-bold text-[#7C98B6] hover:text-[#E48C4A] transition-colors border border-gray-200 px-4 py-2 rounded-lg">
+                    Términos y Condiciones
+                </a>
+                <a href="https://info.atomchat.io/acuerdo-de-nivel-de-servicio-atom-ans" target="_blank" class="flex items-center text-xs font-bold text-[#7C98B6] hover:text-[#E48C4A] transition-colors border border-gray-200 px-4 py-2 rounded-lg">
+                    Acuerdo de Nivel (SLA)
+                </a>
+                <a href="https://info.atomchat.io/politica-de-tratamiento-de-datos" target="_blank" class="flex items-center text-xs font-bold text-[#7C98B6] hover:text-[#E48C4A] transition-colors border border-gray-200 px-4 py-2 rounded-lg">
+                    Tratamiento de Datos
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <footer class="py-24 bg-[#E48C4A] text-center">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8" data-aos="zoom-in">
+            <h2 class="text-4xl md:text-5xl font-serif font-extrabold text-[#111213] mb-6">Listos para transformar su operación</h2>
+            <p class="text-xl text-[#111213]/80 mb-10">Avancemos con la propuesta y aseguremos el beneficio del setup exonerado.</p>
+            <div class="flex flex-col items-center gap-6">
+                <a href="https://atomchat-21325678.hs-sites.com/CcZ3woy1HKqV8Sj4d" class="bg-[#111213] text-white px-10 py-5 rounded-full text-xl font-extrabold shadow-2xl hover:scale-105 transition-all flex items-center">
+                    VER Y FIRMAR EL CONTRATO
+                    <svg class="w-6 h-6 ml-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </a>
+                <p class="text-[#111213] font-bold">O</p>
+                <a href="https://meetup.atomchat.io/meetings/daniel-hidalgo3" class="text-[#111213] font-bold underline hover:opacity-70">Agendar discusión de la propuesta</a>
+            </div>
+            
+            <div class="mt-20 pt-10 border-t border-black/10 text-sm text-[#111213]/60">
+                <p>Contacto Principal: CESAR EUOLER MEDINA HERNANDEZ</p>
+                <p>cesar.medina@grupocarrera.com.co | +57 311 223 6483</p>
+                <p class="mt-4">© 2024 Atom Chat - Sales Engineering Team</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Init AOS
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+
+        // Navbar Scroll Shadow
+        window.onscroll = function() {
+            var navbar = document.getElementById("navbar");
+            if (window.pageYOffset > 20) {
+                navbar.classList.add("nav-shadow");
+            } else {
+                navbar.classList.remove("nav-shadow");
+            }
+        };
+
+        // Smooth Anchor Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+    
+    {{ standard_footer_includes }}
+</body>
+</html>
